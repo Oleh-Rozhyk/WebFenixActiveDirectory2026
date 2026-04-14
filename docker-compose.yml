@@ -1,0 +1,18 @@
+
+
+services:
+  web:
+    build: .
+    container_name: FenixAD_container
+    restart: always
+
+    ports:
+      - "8080:8080"
+
+#     volumes:
+#       - keys:/DataProtection-Keys   # 🔥 DataProtection keys
+
+    
+
+# volumes:
+#   keys:

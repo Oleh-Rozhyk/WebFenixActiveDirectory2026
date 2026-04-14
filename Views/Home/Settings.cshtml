@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Налаштування";
+}
+
+@model LdapSettings
+
+<div class="container mt-4" style="max-width:900px;">
+    <h4 class="text-center mb-3">⚙️ Налаштування з'єднання з днс сервером</h4>
+
+    <form method="post">
+
+
+
+
+
+        <!-- Кнопка Редагувати -->
+        <div class="text-center mt-4">
+            <button type="button" id="editBtn" class="btn btn-secondary">
+                ✏️ Редагувати
+            </button>
+        </div>
+
+        <div class="mb-3">
+            <label>Host</label>
+            <input asp-for="Host" class="form-control" value="@Model?.Host" readonly />
+            <span asp-validation-for="Host" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Port</label>
+            <input asp-for="Port" class="form-control" value="@Model?.Port" readonly />
+            <span asp-validation-for="Port" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Base DN</label>
+            <input asp-for="BaseDn" class="form-control" value="@Model?.BaseDn" readonly />
+            <span asp-validation-for="BaseDn" class="text-danger"></span>
+        </div>
+
+        <!-- Кнопка Зберегти (прихована) -->
+        <div class="text-center mt-4">
+            <button type="submit" id="saveBtn" class="btn btn-primary d-none">
+                💾 Зберегти
+            </button>
+
+
+        </div>
+
+
+    </form>
+</div>
+
+
+
+<script>
+    const editBtn = document.getElementById("editBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const inputs = document.querySelectorAll("input");
+
+    editBtn.addEventListener("click", function () {
+        inputs.forEach(i => i.removeAttribute("readonly"));
+
+        saveBtn.classList.remove("d-none");
+        editBtn.classList.add("d-none");
+    });
+</script>

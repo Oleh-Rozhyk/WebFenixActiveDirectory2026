@@ -1,0 +1,9 @@
+
+.vscode
+bin/
+obj/
+.git/
+.vs/
+node_modules/
+
+*.log

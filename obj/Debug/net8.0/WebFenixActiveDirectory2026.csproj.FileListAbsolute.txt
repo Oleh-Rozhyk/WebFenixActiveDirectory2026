@@ -1,0 +1,9 @@
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.csproj.AssemblyReference.cache
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.AssemblyInfoInputs.cache
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.AssemblyInfo.cs
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.csproj.CoreCompileInputs.cache
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.RazorAssemblyInfo.cache
+C:\Users\oleh.rozhyk\source\repos\WebFenixActiveDirectory2026\WebFenixActiveDirectory2026\obj\Debug\net8.0\WebFenixActiveDirectory2026.RazorAssemblyInfo.cs

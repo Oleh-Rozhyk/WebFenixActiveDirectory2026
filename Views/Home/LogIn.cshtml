@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Авторизація";
+}
+
+
+
+
+<div class="container mt-5" style="max-width:420px;">
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4">Вхід у систему</h4>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Login</label>
+                    <input name="Username" class="form-control" placeholder="Введіть логін" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="Password" class="form-control" placeholder="Введіть пароль" />
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-primary">
+                        Увійти
+                    </button>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger mt-3 text-center">
+                        @ViewBag.Error
+                    </div>
+                }
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

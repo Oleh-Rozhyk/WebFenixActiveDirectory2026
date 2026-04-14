@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "облікові записи комп'ютерів";
+}
+
+
+
+
+
+
+@* контейнер пошука *@
+<div class="container mt-4" style="max-width:600px;">
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4 class="text-center mb-3">Пошук комп'ютера</h4>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <input id="searchInput" name="filter" class="form-control"
+                        placeholder="Введіть: (наприклад: GRMU-DNP-W або Рожик або -)" />
+                </div>
+
+                <div class="d-grid">
+                    <button id="searchBtn" class="btn btn-primary" disabled>
+                        🔎 Знайти
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+@* контейнер таблиці *@
+@if (Model != null)
+{
+    <div class="container mt-4">
+        <h3 class="mb-3 text-center">Список комп'ютерів</h3>
+
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>№ з/п</th>
+                    <th>Ім'я</th>
+                    <th>Коментар</th>
+                    <th>Статус</th>
+                    <th>Останій вхід</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    int i = 1;
+                }
+
+                @foreach (var u in Model)
+                {
+                    var collapseId = "collapse" + i;
+
+
+                    <tr data-bs-toggle="collapse" data-bs-target="#@collapseId" style="cursor:pointer;">
+                        <td>@i</td>
+                        <td>@u.Name</td>
+                        <td>@u.Description</td>
+                        <td>@foreach (var flag in u.UacDescriptions)
+                            {
+                                <span class="badge bg-light text-dark me-1">@flag</span>
+                            }
+                        </td>
+                        <td>🕒 @u.LastLogon?.ToString("dd.MM.yyyy")</td>
+
+
+                    </tr>
+
+                    <!-- Деталі -->
+                    <tr class="collapse" id="@collapseId">
+                        <td colspan="5">
+                            <table class="table table-sm table-bordered mb-0">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-end">Параметр</th>
+                                        <th>Значення</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td class="text-end">Sid</td>
+                                        <td>@u.ObjectSid</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Name</td>
+                                        <td>@u.Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">DNSHostName</td>
+                                        <td>@u.DNSHostName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">ManagedBy</td>
+                                        <td>@u.ManagedBy</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">DistinguishedName</td>
+                                        <td>@u.DistinguishedName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Description</td>
+                                        <td>@u.Description</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Групи</td>
+                                        <td>
+                                            @foreach (var g in u.MemberOf)
+                                            {
+                                                <span class="badge bg-light text-dark me-1 fs-6 px-3 py-2">@g</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Operating System</td>
+                                        <td>@u.OperatingSystem</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">OS Version</td>
+                                        <td>@u.OperatingSystemVersion</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Створено</td>
+                                        <td>🕒 @u.WhenCreated?.ToString("dd.MM.yyyy HH:mm")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end">Статус</td>
+                                        <td>
+                                            @foreach (var flag in u.UacDescriptions)
+                                            {
+                                                <span class="badge bg-light text-dark me-1">@flag</span>
+                                            }
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td class="text-end">Входи</td>
+                                        <td>@u.LogonInfo</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+
+
+
+
+@* кнопка активна тоді коли введена хочаб одна буква *@
+<script>
+
+    const input = document.getElementById("searchInput");
+    const button = document.getElementById("searchBtn");
+
+    input.addEventListener("input", function () {
+
+        // дозволені символи: букви, цифри, крапка
+        input.value = input.value.replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ0-9._-]/g, "");
+
+        if (input.value.trim().length > 0)
+            button.disabled = false;
+        else
+            button.disabled = true;
+
+    });
+
+</script>
