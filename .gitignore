@@ -1,0 +1,17 @@
+# C#
+bin/
+obj/
+
+
+# Visual Studio
+.vscode/
+.vs/
+
+
+# Node.js
+node_modules/
+dist/
+
+# Logs
+*.log
+
