@@ -74,24 +74,7 @@ var app = builder.Build();
 
 app.UseStaticFiles();
 
-// Перехоплення CryptographicException для session cookie
-// app.Use(async (context, next) =>
-// {
-//     try
-//     {
-//         await next();
-//     }
-//     catch (CryptographicException)
-//     {
-//         // Видаляємо биту сесійну cookie
-//         context.Response.Cookies.Delete(".AspNetCore.Session");
-//         context.Response.Cookies.Delete(".AspNetCore.Antiforgery.N96TiKu3c0M");
 
-//         // Перенаправляємо на головну
-//         context.Response.Redirect("/Home/LogIn");
-//         return;
-//     }
-// });
 
 
 
